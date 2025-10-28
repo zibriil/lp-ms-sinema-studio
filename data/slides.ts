@@ -1,0 +1,71 @@
+const breakpoints = [3840, 1920, 1080, 640, 384, 256, 128];
+
+export const slides = [
+  { file: 'ms-studio-00.4160x6240' },
+  { file: 'ms-studio-01.4160x6240' },
+  { file: 'ms-studio-02.4160x6240' },
+  { file: 'ms-studio-03.4160x6240' },
+  { file: 'ms-studio-04.4160x6240' },
+  { file: 'ms-studio-05.6240x4160' },
+  { file: 'ms-studio-06.6240x4160' },
+  { file: 'ms-studio-07.4160x6240' },
+  { file: 'ms-studio-08.4160x6240' },
+  { file: 'ms-studio-09.3341x4936' },
+  { file: 'ms-studio-10.4160x6240' },
+  { file: 'ms-studio-11.4160x6240' },
+  { file: 'ms-studio-12.2944x4416' },
+  { file: 'ms-studio-13.2944x4416' },
+  { file: 'ms-studio-14.2944x4416' },
+  { file: 'ms-studio-15.2944x4416' },
+  { file: 'ms-studio-16.4004x6167' },
+  { file: 'ms-studio-17.3877x5741' },
+  { file: 'ms-studio-18.4160x6240' },
+  { file: 'ms-studio-19.6260x4160' },
+  { file: 'ms-studio-20.4160x6240' },
+  { file: 'ms-studio-21.4160x6240' },
+  { file: 'ms-studio-22.4160x6240' },
+  { file: 'ms-studio-23.4160x6240' },
+  { file: 'ms-studio-24.4160x6240' },
+  { file: 'ms-studio-25.3325x4988' },
+  { file: 'ms-studio-26.2325x3961' },
+  { file: 'ms-studio-27.2944x4416' },
+  { file: 'ms-studio-28.4160x6240' },
+  // { file: 'ms-studio-29.1592x2388' },
+  { file: 'ms-studio-30.1184x1776' },
+  { file: 'ms-studio-31.1184x1776' },
+  { file: 'ms-studio-32.1184x1776' },
+  { file: 'ms-studio-33.3565x5348' },
+  { file: 'ms-studio-34.2944x4416' },
+  { file: 'ms-studio-35.2944x4416' },
+  { file: 'ms-studio-36.2944x4416' },
+  { file: 'ms-studio-37.4160x6240' },
+  { file: 'ms-studio-38.4160x6240' },
+  { file: 'ms-studio-39.6240x4160' },
+  { file: 'ms-studio-40.4160x6240' },
+  { file: 'ms-studio-41.6240x4160' },
+  { file: 'ms-studio-42.4160x6240' },
+  { file: 'ms-studio-43.6240x4160' },
+  { file: 'ms-studio-44.4416x2944' },
+  { file: 'ms-studio-45.4416x2944' },
+  { file: 'ms-studio-46.4416x2944' },
+  { file: 'ms-studio-47.2944x4416' },
+  { file: 'ms-studio-48.6240x4160' },
+  { file: 'ms-studio-49.4067x6101' },
+  { file: 'ms-studio-50.4160x6240' },
+].map(({ file }) => {
+  const matcher = file.match(/\.(\d+)x(\d+)$/)!;
+  const width = Number.parseInt(matcher[1], 10);
+  const height = Number.parseInt(matcher[2], 10);
+
+  return {
+    src: `/images/gallery/${file}.avif`,
+    width,
+    height,
+    srcSet: breakpoints.map(breakpoint => ({
+      src: `/images/gallery/${file}.avif`,
+      width: breakpoint,
+      height: Math.round((height / width) * breakpoint),
+    })),
+  };
+});
+export default slides;
